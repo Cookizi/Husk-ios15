@@ -42,7 +42,7 @@ cd "$WK/Source/ThirdParty/ANGLE"
 # hiding, all of the form "MTLPixelFormatBC1_RGBA is only available on iOS
 # 16.4". Those are enum constants, harmless to compile in; the one call that
 # matters, supportsBCTextureCompression, sits behind @available, so the warning
-# is turned off rather than the target raised. Husk deploys to 15.5 (TrollStore
+# is turned off rather than the target raised. Husk deploys to 15.0 (TrollStore
 # and Dopamine devices), and ANGLE is built to match.
 ALIASES="$GPU/angle-aliases.txt"
 
@@ -66,7 +66,7 @@ angle_build () {
         WEBCORE_LIBRARY_DIR="/usr/local/lib" NORMAL_UMBRELLA_FRAMEWORKS_DIR="" \
         CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
         WK_AVAILABILITY_OVERLAY_FLAGS="" WK_AVAILABILITY_OVERLAY_SWIFT_FLAGS="" \
-        IPHONEOS_DEPLOYMENT_TARGET="15.5" \
+        IPHONEOS_DEPLOYMENT_TARGET="15.0" \
         OTHER_CFLAGS='$(inherited) -Wno-unguarded-availability-new' \
         OTHER_CPLUSPLUSFLAGS='$(inherited) -Wno-unguarded-availability-new' \
         ${ldflags[@]+"${ldflags[@]}"} \

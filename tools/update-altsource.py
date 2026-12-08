@@ -79,7 +79,7 @@ def shots():
 
 def main():
     husk_icon = f"{HUSK_RAW}/src/app/Husk/Assets.xcassets/AppIcon.appiconset/Icon-Default.png"
-    husk_versions = with_min(ipa_versions("Husk"), "15.5")
+    husk_versions = with_min(ipa_versions("Husk"), "15.0")
     # Older Husk builds were 16.4 until 1.0.0
     for v in husk_versions:
         parts = [int(p) for p in v["version"].replace("-", ".").split(".") if p.isdigit()] + [0, 0, 0]

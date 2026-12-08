@@ -29,7 +29,7 @@ Add an APK, tap it, and it opens full-screen.
 
 ## Install
 
-Sideload with SideStore, AltStore, or TrollStore. iOS 15.5 or later.
+Sideload with SideStore, AltStore, or TrollStore. iOS 15.0 or later.
 
 **Guide:** [itslevii.dev/docs/install](https://itslevii.dev/docs/install)
 
