@@ -2,10 +2,20 @@ name: Build Husk TrollStore (iOS 15.0+)
 
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: "macOS runner (macos-15-intel avoids arm64 capacity limits)"
+        required: true
+        default: "macos-15-intel"
+        type: choice
+        options:
+          - macos-15-intel
+          - macos-14
+          - macos-15
 
 jobs:
   build-tipa:
-    runs-on: macos-15
+    runs-on: ${{ inputs.runner }}
     timeout-minutes: 120
     steps:
       - name: Checkout repository
