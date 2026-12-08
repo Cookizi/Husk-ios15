@@ -33,6 +33,11 @@ fi
 
 cd "$WK/Source/ThirdParty/ANGLE"
 
+# Newer WebKit main passes -fno-strict-bool=truncate (Xcode 26+ clang only);
+# strip it from xcconfigs so Xcode 16.x can compile ANGLE.
+find "$WK/Configurations" "$WK/Source/ThirdParty/ANGLE" -name "*.xcconfig" -exec \
+    sed -i '' 's/-fno-strict-bool=truncate//g' {} + 2>/dev/null || true
+
 # Two overrides worth explaining.
 #
 # WK_AVAILABILITY_OVERLAY_FLAGS points at a clang VFS overlay that WebKit
