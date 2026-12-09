@@ -1,6 +1,9 @@
 name: Build Husk TrollStore (iOS 15.0+)
 
 on:
+  push:
+    branches:
+      - main
   workflow_dispatch:
     inputs:
       runner:
@@ -15,7 +18,7 @@ on:
 
 jobs:
   build-tipa:
-    runs-on: ${{ inputs.runner }}
+    runs-on: ${{ inputs.runner || 'macos-15-intel' }}
     timeout-minutes: 120
     steps:
       - name: Checkout repository
@@ -51,7 +54,7 @@ jobs:
             build/ios-arm64/sysroot/include/GLES3
             build/ios-arm64/sysroot/include/KHR
             build/ios-arm64/lib/MoltenVK.xcframework
-          key: gpu-ios15-${{ inputs.runner }}-${{ hashFiles('scripts/build_angle_ios.sh', 'scripts/build_moltenvk_ios.sh', 'patches/husk-spirv-cross-*.patch') }}
+          key: gpu-ios15-${{ inputs.runner || 'macos-15-intel' }}-${{ hashFiles('scripts/build_angle_ios.sh', 'scripts/build_moltenvk_ios.sh', 'patches/husk-spirv-cross-*.patch') }}
 
       - name: Build Husk TrollStore .tipa (iOS 15.0+)
         run: |
