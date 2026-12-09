@@ -90,6 +90,21 @@ if [ ! -f "$PS4_DYLIB" ]; then
         -o "$PS4_DYLIB"
 fi
 
+# StikJIT.xcframework's .swiftinterface uses Swift 6.4's `Module::Type` selector
+# syntax, which Xcode 26.3 (Swift 6.2/6.3) rejects. Normalize `::` selectors so
+# older Xcode 26.x releases can import StikJIT cleanly.
+for si in "$HUSK_ROOT"/src/app/Frameworks/StikJIT.xcframework/ios-arm64/StikJIT.framework/Modules/StikJIT.swiftmodule/*.swiftinterface; do
+    if grep -q '::' "$si" 2>/dev/null; then
+        sed -i '' \
+            -e 's/StikJIT::StikJIT\.StikJIT:://g' \
+            -e 's/StikJIT:://g' \
+            -e 's/Swift::/Swift./g' \
+            -e 's/Foundation::/Foundation./g' \
+            -e 's/_Concurrency::/_Concurrency./g' \
+            "$si"
+    fi
+done
+
 step "build & package TrollStore .tipa (ad-hoc signed, TrollStore-safe entitlements)"
 mkdir -p "$(dirname "$OUT")"
 ./scripts/package_ipa.sh --trollstore "$OUT"
