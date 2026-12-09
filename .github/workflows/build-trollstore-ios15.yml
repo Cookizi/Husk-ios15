@@ -34,13 +34,42 @@ jobs:
 
       - name: Install build dependencies
         run: |
-          brew install meson ninja pkg-config xcodegen qemu
+          brew install meson ninja pkg-config xcodegen qemu cmake
+          PY3="$(command -v python3)"
+          "$PY3" -m pip install --break-system-packages pyyaml
+          "$PY3" -c "import yaml"
           rustup target add aarch64-apple-ios
+
+      - name: Restore ANGLE & MoltenVK cache
+        id: cache-gpu
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            build/ios-arm64/sysroot/lib/libANGLE-shared.dylib
+            build/ios-arm64/sysroot/include/EGL
+            build/ios-arm64/sysroot/include/GLES2
+            build/ios-arm64/sysroot/include/GLES3
+            build/ios-arm64/sysroot/include/KHR
+            build/ios-arm64/lib/MoltenVK.xcframework
+          key: gpu-ios15-${{ inputs.runner }}-${{ hashFiles('scripts/build_angle_ios.sh', 'scripts/build_moltenvk_ios.sh', 'patches/husk-spirv-cross-*.patch') }}
 
       - name: Build Husk TrollStore .tipa (iOS 15.0+)
         run: |
           chmod +x scripts/*.sh
           ./scripts/build_trollstore_ios15.sh build/Husk-iOS15.tipa
+
+      - name: Save ANGLE & MoltenVK cache
+        if: always() && steps.cache-gpu.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            build/ios-arm64/sysroot/lib/libANGLE-shared.dylib
+            build/ios-arm64/sysroot/include/EGL
+            build/ios-arm64/sysroot/include/GLES2
+            build/ios-arm64/sysroot/include/GLES3
+            build/ios-arm64/sysroot/include/KHR
+            build/ios-arm64/lib/MoltenVK.xcframework
+          key: ${{ steps.cache-gpu.outputs.cache-primary-key }}
 
       - name: Upload TrollStore .tipa artifact
         uses: actions/upload-artifact@v4
